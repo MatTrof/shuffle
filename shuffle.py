@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Shuffle — File Organizer  [pro edition]
+Shuffle - File Organizer  [pro edition]
 GUI (customtkinter) + TUI (curses), RU/EN, system tray, editable rules,
 command palette, autocomplete, rule templates.
 
@@ -174,7 +174,7 @@ CMD_HISTORY_FILE = Path.home() / ".shuffle_cmd_history"
 # ══════════════════════════════════════════════════════════
 T = {
     "en": {
-        "app_title": "Shuffle — File Organizer",
+        "app_title": "Shuffle - File Organizer",
         "header_title": "Shuffle",
         "generate_sandbox": "Sandbox",
         "path_placeholder": "Select target directory…",
@@ -209,7 +209,7 @@ T = {
         "confirm_sort_breakdown": "Breakdown:",
         "confirm_sort_dedupe_note": "Duplicates detected by SHA-256 → Duplicates/",
         "confirm_sort_recursive_note": "Empty subfolders will be removed",
-        "confirm_sort_dry_run_note": "Dry run — no files will be moved",
+        "confirm_sort_dry_run_note": "Dry run - no files will be moved",
         "confirm_sort_question": "Proceed?",
         "confirm_rollback_title": "Confirm Rollback",
         "confirm_rollback_msg": "Restore {count} files?",
@@ -270,17 +270,17 @@ T = {
         "tray_restored": "[tray] restored",
         "tray_started": "[tray] started with backend: {b}",
         "tray_failed": "[tray] could not start: {e}",
-        "tray_xorg_warn": "[tray] using xorg backend — menus may not respond. Install python-gobject + libappindicator-gtk3 for reliability",
+        "tray_xorg_warn": "[tray] using xorg backend - menus may not respond. Install python-gobject + libappindicator-gtk3 for reliability",
         "tray_no_pystray": "[tray] install: pip install pystray pillow",
         "tray_install_title": "Tray Setup",
         "tray_install_msg": "The tray is using a fallback backend that may not respond to clicks.\n\nInstall these for a working tray?\n\n{packages}\n\nYou'll be prompted for your password.",
         "tray_install_btn": "Install",
         "tray_install_skip": "Skip",
         "tray_installing": "[tray] installing: {cmd}",
-        "tray_install_ok": "[tray] installed — restart Shuffle",
+        "tray_install_ok": "[tray] installed - restart Shuffle",
         "tray_install_fail": "[tray] install failed: {msg}",
-        "tray_install_none": "[tray] no install recipe for your distro — try: pip install pystray pillow",
-        "title_watching": "Watching {dir} — {base}",
+        "tray_install_none": "[tray] no install recipe for your distro - try: pip install pystray pillow",
+        "title_watching": "Watching {dir} - {base}",
         "help_title": "Help",
         "palette_title": "Command Palette",
         "palette_placeholder": "Type to filter commands…",
@@ -320,7 +320,7 @@ T = {
         ),
     },
     "ru": {
-        "app_title": "Shuffle — Сортировщик файлов",
+        "app_title": "Shuffle - Сортировщик файлов",
         "header_title": "Shuffle",
         "generate_sandbox": "Песочница",
         "path_placeholder": "Выберите папку…",
@@ -334,14 +334,14 @@ T = {
         "execute_sort": "Сортировать",
         "running": "Работает",
         "rules_count": "Правила · {n}",
-        "cmd_placeholder": "Введите :help, Ctrl+Shift+P — палитра, Tab — дополнение…",
+        "cmd_placeholder": "Введите :help, Ctrl+Shift+P - палитра, Tab - дополнение…",
         "status_sorted": "Отсортировано", "status_dupes": "Дубликаты", "status_volume": "Объём",
         "log_idle_welcome": (
             "Готово.\n"
-            "  • «Песочница» — тестовые файлы, «Обзор» — своя папка\n"
-            "  • «Правила» — настройка расширений\n"
-            "  • «Сортировать» — запуск\n"
-            "  • Ctrl+Shift+P — палитра команд · F1 — справка"
+            "  • «Песочница» - тестовые файлы, «Обзор» - своя папка\n"
+            "  • «Правила» - настройка расширений\n"
+            "  • «Сортировать» - запуск\n"
+            "  • Ctrl+Shift+P - палитра команд · F1 - справка"
         ),
         "missing_target_title": "Папка не выбрана",
         "missing_target_msg": "Выберите папку или создайте песочницу.",
@@ -355,7 +355,7 @@ T = {
         "confirm_sort_breakdown": "Категории:",
         "confirm_sort_dedupe_note": "Дубликаты по SHA-256 → Duplicates/",
         "confirm_sort_recursive_note": "Пустые подпапки удаляются",
-        "confirm_sort_dry_run_note": "Пробный запуск — файлы не двигаются",
+        "confirm_sort_dry_run_note": "Пробный запуск - файлы не двигаются",
         "confirm_sort_question": "Продолжить?",
         "confirm_rollback_title": "Подтверждение отката",
         "confirm_rollback_msg": "Восстановить {count} файлов?",
@@ -404,7 +404,7 @@ T = {
         "tooltip_lang": "Сменить язык",
         "tooltip_open_folder": "Открыть в менеджере",
         "tooltip_cmd": "Команды, Tab, Ctrl+Shift+P",
-        "tooltip_hide_to_tray": "Скрыть, наблюдение продолжится (X — выход)",
+        "tooltip_hide_to_tray": "Скрыть, наблюдение продолжится (X - выход)",
         "tooltip_recent": "Недавние папки",
         "tooltip_palette": "Палитра команд (Ctrl+Shift+P)",
         "tray_show": "Показать", "tray_hide": "Скрыть",
@@ -416,17 +416,17 @@ T = {
         "tray_restored": "[трей] восстановлено",
         "tray_started": "[трей] запущен: {b}",
         "tray_failed": "[трей] ошибка: {e}",
-        "tray_xorg_warn": "[трей] xorg backend — меню может не работать. Установите python-gobject + libappindicator-gtk3",
+        "tray_xorg_warn": "[трей] xorg backend - меню может не работать. Установите python-gobject + libappindicator-gtk3",
         "tray_no_pystray": "[трей] установите: pip install pystray pillow",
         "tray_install_title": "Настройка трея",
         "tray_install_msg": "Трей использует fallback, меню может не реагировать.\n\nУстановить пакеты?\n\n{packages}\n\nПотребуется пароль.",
         "tray_install_btn": "Установить",
         "tray_install_skip": "Пропустить",
         "tray_installing": "[трей] установка: {cmd}",
-        "tray_install_ok": "[трей] установлено — перезапустите",
+        "tray_install_ok": "[трей] установлено - перезапустите",
         "tray_install_fail": "[трей] ошибка: {msg}",
         "tray_install_none": "[трей] нет рецепта для вашего дистрибутива",
-        "title_watching": "Наблюдение {dir} — {base}",
+        "title_watching": "Наблюдение {dir} - {base}",
         "help_title": "Справка",
         "palette_title": "Палитра команд",
         "palette_placeholder": "Фильтр команд…",
@@ -658,21 +658,21 @@ def create_tray_icon(name, image, title, menu):
     """Create pystray icon with best available backend.
     Returns (icon, backend_name). Raises if no backend works."""
     backends = []
-    # Try appindicator first — most reliable menus on modern DEs
+    # Try appindicator first - most reliable menus on modern DEs
     try:
         from pystray import _appindicator as appind
         if hasattr(appind, "Icon"):
             backends.append(("appindicator", appind.Icon))
     except Exception:
         pass
-    # GTK next — works on X11 and via XWayland
+    # GTK next - works on X11 and via XWayland
     try:
         from pystray import _gtk as gtk_b
         if hasattr(gtk_b, "Icon"):
             backends.append(("gtk", gtk_b.Icon))
     except Exception:
         pass
-    # Xorg last resort — menus often broken on Wayland
+    # Xorg last resort - menus often broken on Wayland
     try:
         from pystray import _xorg as xorg_b
         if hasattr(xorg_b, "Icon"):
@@ -1814,7 +1814,7 @@ if _GUI_OK:
             self._widgets_text.append((self.rules_btn, "__rules_count__", {}))
             Tooltip(self.rules_btn, lambda: self.t("tooltip_rules"))
 
-            # Tray button — clear blue so it stands out
+            # Tray button - clear blue so it stands out
             self.tray_btn = ctk.CTkButton(
                 right, text="Hide", width=64, height=28, corner_radius=5,
                 fg_color="#3b82f6", hover_color="#2563eb",
@@ -1873,7 +1873,7 @@ if _GUI_OK:
             Tooltip(self.browse_btn, lambda: self.t("tooltip_browse"))
 
             self.recent_combo = ctk.CTkComboBox(
-                pr, values=["—"] + get_recent_dirs(),
+                pr, values=["-"] + get_recent_dirs(),
                 width=130, height=26, fg_color="#27272a",
                 border_color="#3f3f46", button_color="#3f3f46",
                 text_color="#d4d4d8", font=ctk.CTkFont(size=11),
@@ -2087,7 +2087,7 @@ if _GUI_OK:
         def _remember_dir(self, p):
             cfg = load_config(); cfg["last_directory"] = str(p); save_config(cfg)
             recs = push_recent_dir(p)
-            try: self.recent_combo.configure(values=["—"] + recs)
+            try: self.recent_combo.configure(values=["-"] + recs)
             except Exception: pass
 
         def _current_target(self):
@@ -2103,7 +2103,7 @@ if _GUI_OK:
                 self._remember_dir(f)
 
         def _recent_selected(self, choice):
-            if not choice or choice in ("—", "Recent ▾"): return
+            if not choice or choice in ("-", "Recent ▾"): return
             p = Path(choice)
             if p.exists() and p.is_dir():
                 self.path_entry.delete(0, "end")

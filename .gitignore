@@ -1,4 +1,5 @@
 .venv-1
 .vscode
-# g
 .gitattributes
+/sort
+# im going insane with this git bs
