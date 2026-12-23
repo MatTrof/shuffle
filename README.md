@@ -4,7 +4,7 @@
 > Deduplicates by SHA-256, sorts by extension / date / size / alphabet,
 > and lets you edit every sorting rule with your own extensions.
 
-**Languages:** English · Русский — auto-detected, switchable in-app.
+**Languages:** English · Русский - auto-detected, switchable in-app.
 
 **Other languages:** [Русский](READMERU.md)
 
@@ -12,20 +12,20 @@
 
 ## Features
 
-- **GUI** (customtkinter) — dark theme, progress bar with ETA, per-category summary, in-window dialogs
-- **TUI** (`--tty`) — full curses interface, same core logic
-- **Command console** — 30+ commands, Tab completion, ↑/↓ history, `Ctrl+Shift+P` palette, `&&`/`||` chaining
-- **System tray** — Hide button, tray menu with Show / Hide / Watch / Quit
-- **Watch mode** — auto-sort new files as they arrive (polls every 2 s)
-- **Deduplication** — SHA-256 content hash → `Duplicates/`
-- **Rule editor** — add/delete categories, edit extensions, 6 built-in templates
+- **GUI** (customtkinter) - dark theme, progress bar with ETA, per-category summary, in-window dialogs
+- **TUI** (`--tty`) - full curses interface, same core logic
+- **Command console** - 30+ commands, Tab completion, ↑/↓ history, `Ctrl+Shift+P` palette, `&&`/`||` chaining
+- **System tray** - Hide button, tray menu with Show / Hide / Watch / Quit
+- **Watch mode** - auto-sort new files as they arrive (polls every 2 s)
+- **Deduplication** - SHA-256 content hash → `Duplicates/`
+- **Rule editor** - add/delete categories, edit extensions, 6 built-in templates
 - **800+ extensions** across 15 default categories
-- **Strategies** — `ext`, `date`, `size`, `alpha`
-- **Selective sorting** — `--only Images,Code`, `--skip Archives`
-- **Ignore patterns** — glob-based (`node_modules`, `*.tmp`)
-- **Multi-level undo** — `.sorter_history.json`, `:undo 3`
-- **Profiles & favorites** — snapshot rule sets, pin directories
-- **Persistence** — everything in `~/.shuffle_config.json`
+- **Strategies** - `ext`, `date`, `size`, `alpha`
+- **Selective sorting** - `--only Images,Code`, `--skip Archives`
+- **Ignore patterns** - glob-based (`node_modules`, `*.tmp`)
+- **Multi-level undo** - `.sorter_history.json`, `:undo 3`
+- **Profiles & favorites** - snapshot rule sets, pin directories
+- **Persistence** - everything in `~/.shuffle_config.json`
 
 ---
 
@@ -45,7 +45,7 @@ pip install -r requirements.txt
 sudo pacman -S python-gobject libappindicator-gtk3 gtk3
 ```
 
-`--system-site-packages` is important — `gi` (PyGObject) can't be pip-installed.
+`--system-site-packages` is important - `gi` (PyGObject) can't be pip-installed.
 
 ### Debian / Ubuntu
 
@@ -87,7 +87,7 @@ python shuffle.py
 
 1. **Sandbox** for 100 test files (≈10% duplicates), or **Browse** for your folder
 2. Optionally **Rules** to customize what goes where
-3. **Execute Sort** (or `Ctrl+Enter`) — preview dialog shows breakdown first
+3. **Execute Sort** (or `Ctrl+Enter`) - preview dialog shows breakdown first
 4. After completion, dialog offers to open the folder
 
 ### TUI
@@ -246,20 +246,20 @@ Stored at `~/.shuffle_config.json`. Delete to reset.
 ```
 
 Command history is in `~/.shuffle_cmd_history`. The rollback log lives
-*inside each sorted directory* as `.sorter_history.json` — undos are
+*inside each sorted directory* as `.sorter_history.json` - undos are
 per-folder and portable.
 
 ---
 
 ## How it works
 
-1. **Scan** — `os.scandir` (one syscall per entry). Hidden files skipped, ignore globs applied.
-2. **Dedupe** — group by size first; hash only same-size candidates with SHA-256 in a 4-worker pool.
-3. **Move** — sequential `os.replace` per file (atomic within a filesystem). `get_unique_path` appends `_1`, `_2` when names collide.
-4. **History** — every sort appended to `.sorter_history.json` (v2). Legacy v1 files migrate transparently.
-5. **Undo** — replays `os.replace` in reverse for the last N operations. Empty folders are removed.
-6. **Watch** — pins the directory at `watch on`, snapshots, diffs every 2 s. Token guard cancels stale timers.
-7. **Tray** — explicitly tries `appindicator` → `gtk` → `xorg` backends. Falls back with a log warning + optional `pkexec` install prompt.
+1. **Scan** - `os.scandir` (one syscall per entry). Hidden files skipped, ignore globs applied.
+2. **Dedupe** - group by size first; hash only same-size candidates with SHA-256 in a 4-worker pool.
+3. **Move** - sequential `os.replace` per file (atomic within a filesystem). `get_unique_path` appends `_1`, `_2` when names collide.
+4. **History** - every sort appended to `.sorter_history.json` (v2). Legacy v1 files migrate transparently.
+5. **Undo** - replays `os.replace` in reverse for the last N operations. Empty folders are removed.
+6. **Watch** - pins the directory at `watch on`, snapshots, diffs every 2 s. Token guard cancels stale timers.
+7. **Tray** - explicitly tries `appindicator` → `gtk` → `xorg` backends. Falls back with a log warning + optional `pkexec` install prompt.
 
 ---
 
@@ -340,7 +340,7 @@ include-system-site-packages = true
 
 ### Tray tooltip crashes with `'latin-1' codec can't encode character`
 
-You're on xorg backend. Install the packages above, or ignore — the code
+You're on xorg backend. Install the packages above, or ignore - the code
 auto-falls back to ASCII-safe strings, so it doesn't crash.
 
 ### Tray icon doesn't appear at all (Wayland)
@@ -362,9 +362,9 @@ Or use `python shuffle.py --tty`.
 
 ### Sort is slow on huge directories
 
-- `--no-dedupe` — hashing is the slow part
-- `--only Images` — filter to one category
-- `ignore add node_modules` — skip junk
+- `--no-dedupe` - hashing is the slow part
+- `--only Images` - filter to one category
+- `ignore add node_modules` - skip junk
 
 ### `pkexec` password prompt doesn't appear
 
@@ -388,8 +388,8 @@ On i3, add to config: `exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-a
 | Windows | Untested but should work |
 | Watch mode | Non-recursive, ignores dedupe/history/strategy |
 | TUI | Command palette is GUI-only; TUI has `C` entry |
-| TUI tray | None — foreground process |
-| Undo | No redo — once undone, gone from log |
+| TUI tray | None - foreground process |
+| Undo | No redo - once undone, gone from log |
 | Rules conflicts | First match in insertion order wins |
 
 ---
@@ -400,7 +400,7 @@ PRs welcome. Keep the single-file structure.
 
 When adding features:
 
-- Add translations to **both** `T["en"]` and `T["ru"]` — missing keys show as raw key names during testing
+- Add translations to **both** `T["en"]` and `T["ru"]` - missing keys show as raw key names during testing
 - Add commands to `COMMAND_CATALOG` for palette visibility
 - Update `help_commands` in both languages
 - Mention the platform you tested on in the PR
@@ -409,4 +409,4 @@ When adding features:
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
